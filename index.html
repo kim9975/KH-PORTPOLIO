@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>포트폴리오</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      height: 100%;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      font-family: 'Noto Sans KR', sans-serif
+      background-color: #fff7d3;
+    }
+
+    .wrapper {
+      height: 100vh;
+      overflow-y: scroll;
+      overflow-x: hidden;
+      scroll-snap-type: y mandatory;
+    }
+
+    section {
+      height: 100vh;
+      min-height: 100vh;
+      width: 100vw;
+      scroll-snap-align: start;
+      position: relative;
+      overflow: hidden;
+    }
+
+    video,
+    .bg-image {
+      position: absolute;
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+      top: 0;
+      left: 0;
+      z-index: -1;
+    }
+
+    /* 수정된 부분: 3, 4 페이지 영상 꽉 채우기 */
+    #third-video-section video,
+    #fourth-video-section video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: -1;
+    }
+
+    .album-wrapper {
+      position: absolute;
+      top: 60%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .album-container {
+      display: flex;
+      gap: 170px;
+    }
+
+    .album {
+      position: relative;
+      width: 180px;
+      opacity: 0;
+      transform: translateY(100px);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .album a {
+      display: flex;
+      justify-content: center;
+      position: relative;
+      width: 100%;
+    }
+
+    .album-image,
+    .record-image {
+      transition: transform 0.3s ease;
+    }
+
+    .album:hover .album-image {
+      transform: scale(1.05);
+    }
+
+    .album:hover .record-image {
+      transform: scale(1.05) translateY(-50%) rotate(0deg);
+    }
+
+    .album-image {
+      width: 100%;
+      display: block;
+    }
+
+    .record-image {
+      position: absolute;
+      right: -90px;
+      top: 50%;
+      width: 195px;
+      transform: translateY(-50%) rotate(0deg);
+      transform-origin: center;
+      z-index: -1;
+      opacity: 0;
+      animation: spin 4s linear infinite;
+    }
+
+    .album.show .record-image {
+      animation: fadeInUp 1s ease-out forwards, spin 4s linear infinite;
+      opacity: 1;
+    }
+
+    .show {
+      animation: fadeInUp 1s ease-out forwards;
+    }
+
+    .album.show:nth-child(1) { animation-delay: 0.3s; }
+    .album.show:nth-child(2) { animation-delay: 0.5s; }
+    .album.show:nth-child(3) { animation-delay: 0.7s; }
+    .album.show:nth-child(4) { animation-delay: 0.9s; }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes spin {
+      from { transform: translateY(-50%) rotate(0deg); }
+      to { transform: translateY(-50%) rotate(360deg); }
+    }
+
+    .color-guide {
+      margin-top: -20px;
+      width: 70%;
+      display: block;
+    }
+
+    .nav-menu {
+      position: fixed;
+      top: 20px;
+      right: 60px;
+      z-index: 1000;
+      display: flex;
+      gap: 15px;
+    }
+
+    .nav-menu a {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background-color: #fff7d3;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #ce2221;
+      font-size: 14px;
+      font-weight: bold;
+      text-decoration: none;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .nav-menu a:hover {
+      background-color: #ce2221;
+      color: #fff7d3;
+    }
+
+    .nav-menu.reverse a {
+      background-color: #ce2221;
+      color: #fff7d3;
+    }
+
+    .nav-menu.reverse a:hover {
+      background-color: #fff7d3;
+      color: #ce2221;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="nav-menu" id="navMenu">
+    <a href="#video-section" title="MAIN">M</a>
+    <a href="#album-section" title="MY PROJECT">P</a>
+    <a href="#third-video-section" title="ABOUT ME">A</a>
+    <a href="#fourth-video-section" title="CONTACT">C</a>
+  </div>
+
+  <div class="wrapper">
+    <section id="video-section">
+      <video id="mainVideo" autoplay loop muted playsinline>
+        <source src="첫번째 배경은 영상.mp4" type="video/mp4" />
+      </video>
+    </section>
+
+    <section id="album-section">
+      <img class="bg-image" src="2번째 배경이미지_1.jpg" alt="배경" />
+      <div class="album-wrapper">
+        <div class="album-container">
+          <div class="album">
+            <a href="kream.html" target="_blank">
+              <img class="album-image" src="kream 앨범.jpg" alt="kream" />
+              <img class="record-image" src="kream-레코드.png" alt="kream record" />
+            </a>
+            <img class="color-guide" src="KREAM 앨범 색상표.png" alt="kream 색상표" />
+          </div>
+          <div class="album">
+            <a href="피마원.html" target="_blank">
+              <img class="album-image" src="피마원 앨범.jpg" alt="피마원" />
+              <img class="record-image" src="피마원-레코드.png" alt="피마원 record" />
+            </a>
+            <img class="color-guide" src="피마원 색상코드.png" alt="피마원 색상표" />
+          </div>
+          <div class="album">
+            <a href="labubu.html" target="_blank">
+              <img class="album-image" src="라부부앨범.jpg" alt="labubu" />
+              <img class="record-image" src="라부부-레코드.png" alt="라부부 record" />
+            </a>
+            <img class="color-guide" src="색상코드.png" alt="라부부 색상표" />
+          </div>
+          <div class="album">
+            <a href="home.html" target="_blank">
+              <img class="album-image" src="집 앨범.jpg" alt="집순" />
+              <img class="record-image" src="집-레코드.png" alt="집 record" />
+            </a>
+            <img class="color-guide" src="집만들기 색상코드.png" alt="집 색상표" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="third-video-section">
+      <video id="thirdVideo" autoplay loop muted playsinline>
+        <source src="3번째 배경영상.mp4" type="video/mp4" />
+      </video>
+    </section>
+
+    <section id="fourth-video-section">
+      <video id="fourthVideo" autoplay loop muted playsinline>
+        <source src="4번째배경은영상.mp4" type="video/mp4" />
+      </video>
+    </section>
+  </div>
+
+  <script>
+    const wrapper = document.querySelector('.wrapper');
+    let isScrolling = false;
+
+    wrapper.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      if (isScrolling) return;
+
+      isScrolling = true;
+      const delta = e.deltaY;
+      const scrollAmount = window.innerHeight;
+      const currentScroll = wrapper.scrollTop;
+
+      wrapper.scrollTo({
+        top: currentScroll + (delta > 0 ? scrollAmount : -scrollAmount),
+        behavior: 'smooth'
+      });
+
+      setTimeout(() => {
+        isScrolling = false;
+      }, 1000);
+    }, { passive: false });
+
+    const sections = document.querySelectorAll("section");
+    const video = document.getElementById('mainVideo');
+    const thirdVideo = document.getElementById('thirdVideo');
+    const albums = document.querySelectorAll('.album');
+    const navMenu = document.getElementById('navMenu');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          if (entry.target.id === 'video-section') {
+            video.currentTime = 0;
+            video.play();
+            navMenu.classList.remove('reverse');
+          } else {
+            navMenu.classList.add('reverse');
+          }
+
+          if (entry.target.id === 'third-video-section') {
+            thirdVideo.currentTime = 0;
+            thirdVideo.play();
+          }
+
+          if (entry.target.id === 'album-section') {
+            albums.forEach(album => {
+              album.classList.remove('show');
+              void album.offsetWidth;
+              album.classList.add('show');
+            });
+          }
+        }
+      });
+    }, { threshold: 0.6 });
+
+    sections.forEach(section => observer.observe(section));
+  </script>
+</body>
+</html>
